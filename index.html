@@ -63,6 +63,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .c-create{border-color:rgba(224,40,60,.55);background:linear-gradient(160deg,#2a1116,#111015 70%)}
 .c-create .ic{color:var(--red2);border-color:rgba(224,40,60,.55)}
 footer{text-align:center;color:#5d5866;font-size:12px;margin-top:44px}
+.madeby{margin-top:6px;font-size:11px;letter-spacing:.08em;color:#8a7a52;opacity:.85}
 /* 패널, 모달 */
 .panel{background:linear-gradient(180deg,#16151b,#111015);border:1px solid var(--line);border-radius:12px;padding:28px;max-width:640px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative}
 .panel::before{content:"";position:absolute;left:24px;right:24px;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
@@ -452,7 +453,7 @@ function renderHome() {
       <button class="card c-join" data-act="join" data-no="04"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="16" r="6"/><circle cx="11" cy="16" r="1.8" fill="currentColor"/><path d="M17 16h11M24 16v4M28 16v3"/></svg></div><b>코드로 입장</b><span>친구가 알려준 숫자 8개</span></button>
       <button class="card c-rules" data-act="rules" data-no="05"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7c4-2 8-2 11 1v19c-3-3-7-3-11-1z"/><path d="M27 7c-4-2-8-2-11 1v19c3-3 7-3 11-1z"/></svg></div><b>어떻게 해요?</b><span>처음이라면 여기부터!</span></button>
     </div>
-    <footer>국기 그림: flag-icons (MIT) · 온라인 연결: Firebase · 서버 채점</footer>`, () => {
+    <footer>국기 그림: flag-icons (MIT) · 온라인 연결: Firebase · 서버 채점<div class="madeby">made by 로그린쌤</div></footer>`, () => {
     $app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => ({ daily: () => pickModal('daily'), solo: () => pickModal('solo'), create: () => pickModal('create'), join: joinModal, rules: rulesModal })[b.dataset.act]());
   });
 }
