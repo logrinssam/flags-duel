@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>국기 기억 대결 · Flag Memory Duel</title>
+<meta name="description" content="스쳐 간 국기를 끝까지 기억하는 사람이 이긴다. 데블스 플랜 시즌3 「만국기」 룰로 친구들과 최대 100명까지 실시간 대결하는 팬메이드 게임.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="국기 기억 대결">
+<meta property="og:title" content="국기 기억 대결 · Flag Memory Duel">
+<meta property="og:description" content="스쳐 간 국기를 끝까지 기억하는 사람이 이긴다. 데블스 플랜 시즌3 「만국기」 룰로 친구들과 최대 100명까지 실시간 대결하는 팬메이드 게임.">
+<meta property="og:url" content="https://flags-duel.web.app/">
+<meta property="og:image" content="https://flags-duel.web.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="qrcode.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#09090c">
+<style>:root{--bg:#09090c;--ink:#f3efe6;--muted:#9a95a3;--line:#2c2a33;--paper:#131218;--soft:#1c1a22;--red:#e0283c;--red2:#ff4a5c;--gold:#d8ac55;--gold2:#f1cf86;--good:#3ccf8e;--bad:#ff4a5c;--miss:#e8a33c;--accent:#e0283c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);min-height:100vh;background:
+  radial-gradient(ellipse 70% 45% at 50% -8%,rgba(224,40,60,.33),transparent 70%),
+  radial-gradient(ellipse 50% 40% at 50% 110%,rgba(216,172,85,.10),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 64px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 64px),var(--bg);background-attachment:fixed}
+h1,h2,h3,h4,.btn,.card b,.tag,.code,.cdn,.gapmsg,.scorebig,.gtitle,.sbh,.pickinfo b,.opt b,.rules b,.seg span,.tbl th{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:.01em}
+#app{max-width:1080px;margin:0 auto;padding:26px 16px 70px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1px solid #3a3742;background:var(--soft);padding:11px 22px;border-radius:6px;font-size:17px;transition:transform .08s,box-shadow .15s,background .15s}
+.btn:hover{border-color:#5a5664}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,#f0384b,#b8172a);border-color:#ff6070;color:#fff;box-shadow:0 0 0 1px rgba(224,40,60,.4),0 6px 22px rgba(224,40,60,.35)}
+.btn.primary:hover{box-shadow:0 0 0 1px rgba(255,80,95,.6),0 8px 28px rgba(224,40,60,.5)}
+.btn.primary:disabled{opacity:.4;cursor:default;box-shadow:none}
+.btn.ghost{background:transparent}
+.btn.big{padding:14px 34px;font-size:21px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
+/* 홈 */
+.hero{text-align:center;margin:18px 0 34px}
+.emblem{width:118px;height:118px;display:block;margin:0 auto 6px;filter:drop-shadow(0 0 22px rgba(224,40,60,.55))}
+.kicker{display:inline-flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.kicker::before,.kicker::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.kicker::after{transform:scaleX(-1)}
+.hero h1{font-size:60px;margin:10px 0 0;line-height:1.05;background:linear-gradient(180deg,#fff 30%,#c9c2b4);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero h1 span{display:block;font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:14px;letter-spacing:.55em;color:var(--red2);margin-top:12px;-webkit-text-fill-color:var(--red2)}
+.quote{font-size:17px;margin:16px 0 0;color:#cfc9bd}
+.fan{font-size:12px;color:var(--muted);margin-top:8px}
+.menu{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;max-width:900px;margin:0 auto}
+.card{position:relative;text-align:left;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:6px;min-height:150px;background:linear-gradient(160deg,#1a1820,#111015);transition:transform .12s,border-color .15s,box-shadow .15s;grid-column:span 2;overflow:hidden}
+.card::before{content:attr(data-no);position:absolute;right:14px;top:10px;font-family:"Black Han Sans",sans-serif;font-size:13px;letter-spacing:.15em;color:#4a4652}
+.card:hover{transform:translateY(-2px);border-color:rgba(224,40,60,.6);box-shadow:0 10px 30px rgba(224,40,60,.18)}
+.card .ic{width:44px;height:44px;border-radius:8px;border:1px solid #3a3742;display:flex;align-items:center;justify-content:center;background:#0d0c11;color:var(--gold);margin-bottom:6px}
+.card .ic svg{width:26px;height:26px}
+.card b{font-size:25px}.card span{color:var(--muted);font-size:14px}.card em{font-style:normal;color:var(--gold2);font-size:13px;margin-top:auto}
+.menu .c-daily,.menu .c-solo{grid-column:span 3;min-height:150px}
+.c-daily{border-color:rgba(216,172,85,.45);background:linear-gradient(160deg,#241d12,#111015 70%)}
+.c-daily .ic{color:var(--gold2);border-color:rgba(216,172,85,.5)}
+.c-create{border-color:rgba(224,40,60,.55);background:linear-gradient(160deg,#2a1116,#111015 70%)}
+.c-create .ic{color:var(--red2);border-color:rgba(224,40,60,.55)}
+footer{text-align:center;color:#5d5866;font-size:12px;margin-top:44px}
+/* 패널, 모달 */
+.panel{background:linear-gradient(180deg,#16151b,#111015);border:1px solid var(--line);border-radius:12px;padding:28px;max-width:640px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative}
+.panel::before{content:"";position:absolute;left:24px;right:24px;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.panel.wide{max-width:1040px}
+.panel h2{margin:8px 0 10px;font-size:32px}
+.tag{display:inline-block;color:var(--gold);border:1px solid rgba(216,172,85,.5);border-radius:4px;padding:3px 10px;font-size:13px;letter-spacing:.06em;background:rgba(216,172,85,.07)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.mbox{background:#141319;border:1px solid #34313c;border-radius:12px;padding:26px;width:100%;max-width:540px;position:relative;max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(224,40,60,.15)}
+.mbox h3{margin:0 0 6px;font-size:30px}.mbox h4{margin:20px 0 8px;font-size:16px;color:var(--gold)}
+.x{position:absolute;right:14px;top:10px;background:none;border:0;font-size:30px;color:var(--muted)}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;background:var(--soft);border:1px solid #34313c;border-radius:8px;padding:13px 15px;cursor:pointer;transition:border-color .15s}
+.opt input{grid-row:span 3;accent-color:var(--red);width:19px;height:19px}
+.opt b{font-size:21px}.opt span{font-size:14px;color:#d6d0c4}.opt small{color:var(--muted);font-size:12px}
+.opt:has(input:checked){border-color:var(--red);background:linear-gradient(90deg,rgba(224,40,60,.16),rgba(224,40,60,.03));box-shadow:inset 3px 0 0 var(--red)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1;min-width:56px}.seg input{display:none}
+.seg span{display:block;text-align:center;padding:10px 0;border:1px solid #34313c;border-radius:6px;background:var(--soft);cursor:pointer;font-size:18px}
+.seg input:checked+span{border-color:var(--red);background:rgba(224,40,60,.15);color:#fff}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:14px;color:var(--muted)}
+.field input,.codein{background:#0d0c11;border:1px solid #3a3742;border-radius:6px;padding:11px 12px;color:var(--ink);font-size:17px;font-family:inherit}
+.field input:focus,.codein:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(224,40,60,.2)}
+.codein{font-size:30px;letter-spacing:.2em;text-align:center;width:100%;font-family:"Black Han Sans",sans-serif}
+.codebox{display:flex;justify-content:space-between;align-items:center;background:#0d0c11;border:1px solid rgba(216,172,85,.45);border-radius:8px;padding:14px 18px;margin:14px 0}
+.code{font-size:38px;letter-spacing:.14em;color:var(--gold2)}
+.linkbox{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.linkbox input{flex:1;background:#0d0c11;border:1px solid #2c2a33;border-radius:6px;padding:9px;color:var(--muted);font-size:12px}
+.plist{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.plist li{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid #34313c;border-radius:8px;padding:11px 14px}
+.plist li.empty{color:var(--muted);border-style:dashed;background:transparent}
+.plist .badge{font-size:12px;color:var(--gold)}
+.plist .rd{margin-left:auto;font-size:14px;color:var(--muted)}
+.plist .rd.ok{color:var(--good);font-weight:700}
+.hint{background:rgba(216,172,85,.08);border:1px solid rgba(216,172,85,.3);border-radius:8px;padding:10px 12px;font-size:14px;color:#e6dcc6}
+.lobbyhead{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;max-height:300px;overflow:auto}
+.chip{background:var(--soft);border:1px solid #34313c;border-radius:999px;padding:5px 12px;font-size:14px}
+.chip.me{border-color:var(--red);color:#fff;background:rgba(224,40,60,.18);font-weight:700}
+.chip i{font-style:normal;font-size:11px;background:var(--gold);color:#1a1408;border-radius:4px;padding:0 5px;margin-right:5px;font-weight:700}
+/* 게임 */
+.game{display:grid;grid-template-columns:1fr 260px;gap:18px;align-items:start}
+.game.nosb{grid-template-columns:1fr}
+.gtop{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gtitle{font-size:22px}.gsub{color:var(--gold);font-size:16px;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:6px;background:#1f1d25;border-radius:999px;overflow:hidden}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));box-shadow:0 0 12px rgba(224,40,60,.6);transition:width .08s linear}
+.bar div.warn{background:var(--red2);animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.45}}
+.stage{background:radial-gradient(ellipse at 50% 0%,rgba(224,40,60,.10),transparent 60%),#111015;border:1px solid var(--line);border-radius:12px;min-height:440px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.side:empty{display:none}
+.countdown{text-align:center}
+.cdn{font-size:130px;color:#fff;line-height:1;text-shadow:0 0 30px rgba(224,40,60,.9),0 0 60px rgba(224,40,60,.5);animation:pop .9s ease-out infinite}
+@keyframes pop{0%{transform:scale(1.3);opacity:.4}35%{transform:scale(1);opacity:1}}
+.countdown p{font-size:17px}
+.flagbox{width:min(440px,80vw);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.bigflag{width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 50px rgba(0,0,0,.6),0 0 40px rgba(224,40,60,.15)}
+.gapmsg{font-size:34px;color:var(--gold2)}
+.dots{display:flex;gap:7px;margin-top:24px}.dots i{width:9px;height:9px;border-radius:50%;background:#2c2a33}
+.dots i.past{background:#6b6574}.dots i.on{background:var(--red);box-shadow:0 0 10px var(--red);transform:scale(1.3)}
+.pickinfo{display:flex;align-items:center;gap:14px;margin-bottom:14px;width:100%;max-width:700px;justify-content:space-between;font-size:17px}
+.pickinfo b{font-size:26px;color:var(--red2)}
+.pickinfo .btn{white-space:nowrap;flex:none}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:9px;width:100%;max-width:700px}
+.cell{position:relative;padding:0;border:2px solid #2c2a33;border-radius:6px;background:#0d0c11;overflow:hidden;transition:transform .08s,border-color .1s}
+.cell img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+button.cell:hover{border-color:#6b6574;transform:translateY(-2px)}
+button.cell.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red),0 0 18px rgba(224,40,60,.55);transform:scale(1.04)}
+button.cell.sel::after{content:"✓";position:absolute;top:4px;right:4px;background:var(--red);color:#fff;width:24px;height:24px;border-radius:50%;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
+.toast{color:var(--red2);font-size:15px;min-height:20px;margin-top:8px}
+.waitmsg{text-align:center}.waitmsg h3{font-size:32px;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:10px}
+.grid.rv .cell{border-width:3px}
+.grid.rv .cell.hit{border-color:var(--good);box-shadow:0 0 12px rgba(60,207,142,.35)}
+.grid.rv .cell.miss{border-color:var(--miss);border-style:dashed}
+.grid.rv .cell.wrong{border-color:var(--bad)}
+.grid.rv .cell.dim img{opacity:.25}
+.grid.rv .nm{position:absolute;left:0;right:0;bottom:0;background:rgba(9,9,12,.85);color:#e9e4da;font-size:11px;padding:2px 3px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;gap:14px;font-size:14px;margin-bottom:8px;flex-wrap:wrap}
+.lg::before{content:"";display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:3px solid}
+.lg.hit::before{border-color:var(--good)}.lg.miss::before{border-color:var(--miss);border-style:dashed}.lg.wrong::before{border-color:var(--bad)}
+.shownrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sf{width:66px;font-size:11px;color:var(--muted);text-align:center}
+.sf img{width:66px;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block;border:2px solid transparent}
+.sf.ans img{border-color:var(--gold)}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 16px;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;color:var(--gold);font-size:14px;padding:8px;border-bottom:1px solid rgba(216,172,85,.35)}
+.tbl td{padding:9px 8px;border-bottom:1px solid #24222a}
+.tbl tr.me td{background:rgba(224,40,60,.13);color:#fff;font-weight:700}
+.tbl tr:first-child + tr td:first-child{color:var(--gold2)}
+.tbl.sm td,.tbl.sm th{padding:5px 6px;font-size:13px}
+.tbl tr.gap td{text-align:center;color:var(--muted);padding:2px}
+.sb{background:#111015;border:1px solid var(--line);border-radius:10px;padding:14px}
+.sbh{font-size:19px;margin-bottom:8px;color:var(--gold)}
+.sbr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #24222a;font-size:15px}
+.sbr.me .nm{color:var(--red2);font-weight:700}
+.sbr .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbr .st{font-size:12px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none;box-shadow:0 0 6px var(--good)}.dot.off{background:#4a4652;box-shadow:none}
+.minibar{height:5px;background:#24222a;border-radius:999px;overflow:hidden;margin:6px 0}.minibar div{height:100%;background:var(--good)}
+.bigtxt{font-size:19px}
+.scorebig{font-size:78px;color:#fff;line-height:1.1;text-shadow:0 0 28px rgba(224,40,60,.6)}
+.stars{font-size:30px;color:var(--gold2);letter-spacing:4px;display:block;margin:4px 0 4px;text-shadow:0 0 14px rgba(216,172,85,.6)}
+.stars i{font-style:normal;color:#2c2a33;text-shadow:none}
+.cheer{font-size:18px;color:var(--gold2);margin:0 0 4px}
+#banner{position:fixed;top:0;left:0;right:0;background:var(--red);color:#fff;text-align:center;padding:8px;font-size:15px;z-index:60;display:none}
+.rules p{line-height:1.7;font-size:16px;color:#ddd7cb}
+.rules b{font-size:19px;color:#fff}
+.rules .num{display:inline-flex;width:26px;height:26px;border-radius:4px;background:var(--red);color:#fff;align-items:center;justify-content:center;font-family:"Black Han Sans",sans-serif;margin-right:8px;font-size:14px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:8px;height:14px;border-radius:1px;animation-name:fall;animation-timing-function:cubic-bezier(.3,.6,.6,1);animation-fill-mode:forwards}
+@keyframes fall{to{top:105vh;transform:rotate(720deg) translateX(40px)}}
+@media (max-width:820px){.game{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.hero h1{font-size:44px}.menu{grid-template-columns:1fr 1fr}.menu .card,.menu .c-daily,.menu .c-solo{grid-column:span 1}.menu .c-rules{grid-column:span 2}}
+@media (max-width:520px){#app{padding:16px 10px 50px}.panel{padding:20px}.stage{padding:14px;min-height:0}.grid{gap:6px}.hero{margin:6px 0 24px}.hero h1{font-size:40px}.hero h1 span{letter-spacing:.35em}.emblem{width:92px;height:92px}.panel h2{font-size:26px}.pickinfo{font-size:15px}.pickinfo b{font-size:22px}.cdn{font-size:96px}.btn.big{font-size:19px;padding:12px 24px}
+  .menu{grid-template-columns:1fr;gap:10px}.menu .c-rules{grid-column:span 1}
+  .card,.menu .c-daily,.menu .c-solo{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center;min-height:0;padding:14px 16px}.card .ic{grid-row:span 3;margin:0}.card b{font-size:21px}.card span{font-size:13px}.card em{margin:0;grid-column:2}}
+.sizefield{margin-top:12px}.sizebox{display:flex;align-items:center;gap:8px}.sizebox input{width:120px;font-size:20px;text-align:center;font-family:"Black Han Sans",sans-serif}.sizebox b{color:var(--ink);font-weight:400}
+.sizebox input::-webkit-inner-spin-button{opacity:1}
+.mbox>.row:last-child{position:sticky;bottom:-26px;margin:18px -26px -26px;padding:14px 26px 18px;background:linear-gradient(rgba(20,19,25,0),#141319 35%);z-index:2}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:16px;background:var(--soft);border:1px solid #34313c;border-radius:8px;padding:12px 14px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--red);margin-top:2px;flex:none}.chk b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:18px}.chk small{color:var(--muted);font-size:13px;line-height:1.5}
+.chk:has(input:checked){border-color:var(--red);background:rgba(224,40,60,.12)}
+.row.tight{margin-top:10px;gap:8px}.row.tight .btn{padding:7px 12px;font-size:14px}
+.qrwrap{width:118px;height:118px;background:#fff;border-radius:8px;padding:4px;flex:none}.qrwrap svg,.qrbig svg{width:100%;height:100%;display:block}
+.qrbig{width:min(360px,70vw);aspect-ratio:1;background:#fff;border-radius:12px;padding:10px;margin:14px auto}
+.codebox.center{justify-content:center;text-align:center}.mbox.qrmodal{max-width:480px;text-align:center}
+.chip.facil{border-color:var(--gold);color:var(--gold2)}.chip.facil i{background:var(--gold)}
+.fstage{min-height:360px;text-align:center;gap:6px}
+.fphase{font-family:"Black Han Sans",sans-serif;font-size:44px}.ftime{font-family:"Black Han Sans",sans-serif;font-size:30px;color:var(--gold2);min-height:40px}
+.fcount{margin-top:18px;font-size:22px;color:var(--muted)}.fcount b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:64px;color:#fff;text-shadow:0 0 24px rgba(224,40,60,.6)}
+.minibar.fmini{width:min(520px,80%);height:10px;margin:8px auto}
+.fwait{color:var(--muted);font-size:15px;max-width:640px;margin:12px auto 0;line-height:1.6}
+@media (max-width:520px){.codebox{flex-wrap:wrap;gap:12px}.qrwrap{width:96px;height:96px}.fphase{font-size:32px}.fcount b{font-size:48px}}
+</style>
+</head>
+<body>
+<div id="banner"></div>
+<div id="app"></div>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, signInAnonymously, setPersistence, browserSessionPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getDatabase, ref, set, update, get, onValue, onDisconnect, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js';
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAMADSrFyratA85G44h_nICOF2dNsad17A",
+  authDomain: "flags-duel.firebaseapp.com",
+  databaseURL: "https://flags-duel-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "flags-duel",
+  storageBucket: "flags-duel.firebasestorage.app",
+  messagingSenderId: "885404984965",
+  appId: "1:885404984965:web:2a332295f38854068d6bec"
+};
+
+/* ================= 데이터 ================= */
+const FLAG_CDN = 'flags/'; // flag-icons 7.2.3 (MIT) 사본, 같은 사이트에서 제공
+const COUNTRY_STR = 'af:아프가니스탄,al:알바니아,dz:알제리,ad:안도라,ao:앙골라,ag:앤티가 바부다,ar:아르헨티나,am:아르메니아,au:오스트레일리아,at:오스트리아,az:아제르바이잔,bs:바하마,bh:바레인,bd:방글라데시,bb:바베이도스,by:벨라루스,be:벨기에,bz:벨리즈,bj:베냉,bt:부탄,bo:볼리비아,ba:보스니아 헤르체고비나,bw:보츠와나,br:브라질,bn:브루나이,bg:불가리아,bf:부르키나파소,bi:부룬디,cv:카보베르데,kh:캄보디아,cm:카메룬,ca:캐나다,cf:중앙아프리카공화국,td:차드,cl:칠레,cn:중국,co:콜롬비아,km:코모로,cg:콩고,cd:콩고민주공화국,cr:코스타리카,ci:코트디부아르,hr:크로아티아,cu:쿠바,cy:키프로스,cz:체코,dk:덴마크,dj:지부티,dm:도미니카 연방,do:도미니카 공화국,ec:에콰도르,eg:이집트,sv:엘살바도르,gq:적도 기니,er:에리트레아,ee:에스토니아,sz:에스와티니,et:에티오피아,fj:피지,fi:핀란드,fr:프랑스,ga:가봉,gm:감비아,ge:조지아,de:독일,gh:가나,gr:그리스,gd:그레나다,gt:과테말라,gn:기니,gw:기니비사우,gy:가이아나,ht:아이티,hn:온두라스,hu:헝가리,is:아이슬란드,in:인도,id:인도네시아,ir:이란,iq:이라크,ie:아일랜드,il:이스라엘,it:이탈리아,jm:자메이카,jp:일본,jo:요르단,kz:카자흐스탄,ke:케냐,ki:키리바시,kw:쿠웨이트,kg:키르기스스탄,la:라오스,lv:라트비아,lb:레바논,ls:레소토,lr:라이베리아,ly:리비아,li:리히텐슈타인,lt:리투아니아,lu:룩셈부르크,mg:마다가스카르,mw:말라위,my:말레이시아,mv:몰디브,ml:말리,mt:몰타,mh:마셜 제도,mr:모리타니,mu:모리셔스,mx:멕시코,fm:미크로네시아,md:몰도바,mc:모나코,mn:몽골,me:몬테네그로,ma:모로코,mz:모잠비크,mm:미얀마,na:나미비아,nr:나우루,np:네팔,nl:네덜란드,nz:뉴질랜드,ni:니카라과,ne:니제르,ng:나이지리아,kp:북한,mk:북마케도니아,no:노르웨이,om:오만,pk:파키스탄,pw:팔라우,pa:파나마,pg:파푸아뉴기니,py:파라과이,pe:페루,ph:필리핀,pl:폴란드,pt:포르투갈,qa:카타르,kr:대한민국,ro:루마니아,ru:러시아,rw:르완다,kn:세인트키츠 네비스,lc:세인트루시아,vc:세인트빈센트 그레나딘,ws:사모아,sm:산마리노,st:상투메 프린시페,sa:사우디아라비아,sn:세네갈,rs:세르비아,sc:세이셸,sl:시에라리온,sg:싱가포르,sk:슬로바키아,si:슬로베니아,sb:솔로몬 제도,so:소말리아,za:남아프리카공화국,ss:남수단,es:스페인,lk:스리랑카,sd:수단,sr:수리남,se:스웨덴,ch:스위스,sy:시리아,tj:타지키스탄,tz:탄자니아,th:태국,tl:동티모르,tg:토고,to:통가,tt:트리니다드 토바고,tn:튀니지,tr:튀르키예,tm:투르크메니스탄,tv:투발루,ug:우간다,ua:우크라이나,ae:아랍에미리트,gb:영국,us:미국,uy:우루과이,uz:우즈베키스탄,vu:바누아투,ve:베네수엘라,vn:베트남,ye:예멘,zm:잠비아,zw:짐바브웨,va:바티칸,ps:팔레스타인';
+const COUNTRIES = COUNTRY_STR.split(',').map(s => { const [c, n] = s.split(':'); return { c, n }; });
+const NAME = Object.fromEntries(COUNTRIES.map(x => [x.c, x.n]));
+const CODES = COUNTRIES.map(x => x.c);
+// 어려움 모드용: 헷갈리는 국기 묶음 (서로 겹치지 않게)
+const SIMILAR = [
+  ['td','ro','ad','md'], ['id','mc','pl'], ['ie','ci','it','mx'], ['nl','lu','py'],
+  ['au','nz','fj','tv'], ['ml','gn','sn','cm'], ['ve','ec','co'], ['no','is','dk','fi','se'],
+  ['sk','si','ru','rs'], ['ni','hn','sv'], ['qa','bh'], ['jo','ps','sd','ae','kw'],
+  ['eg','sy','iq','ye'], ['bo','gh','lt'], ['cn','vn'], ['be','de'], ['tr','tn'],
+  ['my','us','lr'], ['at','lv'], ['hu','bg'], ['in','ne'], ['jp','bd','pw'], ['ga','sl']
+];
+const DIFF = {
+  easy:   { label:'새싹',   desc:'국기 6장, 천천히 두 번 봐요',  n:6,  grid:15, pick:3, sec:2, reps:2, cols:5 },
+  normal: { label:'도전',   desc:'국기 10장, 방송처럼 빠르게!',  n:10, grid:25, pick:5, sec:1, reps:3, cols:5 },
+  hard:   { label:'고수',   desc:'헷갈리는 닮은꼴 국기가 숨어 있어요', n:10, grid:25, pick:5, sec:1, reps:3, cols:5, similar:true }
+};
+const SPEED = Math.max(0.05, Number(new URLSearchParams(location.search).get('speed')) || 1); // 테스트용 배속
+function timing(dk, speed = 1) {
+  const d = DIFF[dk], card = d.sec * 1000 / speed, gap = 1000 / speed;
+  return { speed, card, gap, blank: Math.min(120, card * 0.15),
+    show: d.reps * d.n * card + (d.reps - 1) * gap,
+    answer: 60000 / speed, countdown: 3000 / speed, reveal: 9000 / speed };
+}
+
+/* ================= 시드 랜덤 ================= */
+function hashStr(s) { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return (h ^= h >>> 16) >>> 0; }
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rngFrom = str => mulberry32(hashStr(str));
+function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function partners(c) { const g = SIMILAR.find(g => g.includes(c)); return g ? g.filter(x => x !== c) : []; }
+
+// 같은 seed + 난이도면 누구에게나 똑같은 라운드가 나온다
+function generateRound(seed, dk) {
+  const d = DIFF[dk], r = rngFrom(seed + '|' + dk);
+  let shown, answers, distract = [];
+  if (d.similar) {
+    const groups = shuffle(SIMILAR, r), blocks = []; let cnt = 0;
+    for (let i = 0; i < groups.length && cnt < d.n; i++) {
+      const g = shuffle(groups[i], r), take = (i < 2 && d.n - cnt >= 2) ? 2 : 1; // 앞의 2묶음은 연달아 2장씩
+      blocks.push(g.slice(0, take)); cnt += take;
+    }
+    shown = shuffle(blocks, r).flat();
+    answers = shuffle(shown, r).slice(0, d.pick);
+    const shownSet = new Set(shown);
+    const traps = shuffle([...new Set(answers.flatMap(partners))].filter(c => !shownSet.has(c)), r);
+    const traps2 = shuffle([...new Set(shown.flatMap(partners))].filter(c => !shownSet.has(c) && !traps.includes(c)), r);
+    distract = [...traps, ...traps2].slice(0, Math.ceil((d.grid - d.pick) * 0.6));
+  } else {
+    shown = shuffle(CODES, r).slice(0, d.n);
+    answers = shuffle(shown, r).slice(0, d.pick);
+  }
+  const used = new Set([...shown, ...distract]);
+  distract = distract.concat(shuffle(CODES.filter(c => !used.has(c)), r).slice(0, d.grid - d.pick - distract.length));
+  return { shown, answers, grid: shuffle([...answers, ...distract], r) };
+}
+
+/* ================= 유틸 ================= */
+const $app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const flagUrl = c => FLAG_CDN + c + '.svg';
+const imgCache = {};
+function preload(codes) { codes.forEach(c => { if (!imgCache[c]) { const i = new Image(); i.src = flagUrl(c); imgCache[c] = i; } }); }
+function todayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+const fmtCode = c => String(c).replace(/(\d{4})(\d{4})/, '$1 $2');
+const cleanName = n => String(n || '').trim().slice(0, 12) || '이름없음';
+const cmpRes = ([, a], [, b]) => b.score - a.score || (a.time ?? 1e9) - (b.time ?? 1e9);
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+function randomName() {
+  const a = ['푸른','재빠른','느긋한','용감한','졸린','반짝','조용한','엉뚱한','씩씩한','말랑','튼튼한','수상한'];
+  const b = ['여우','고래','펭귄','수달','부엉이','다람쥐','너구리','판다','거북이','치타','해달','고슴도치'];
+  return a[Math.floor(Math.random() * a.length)] + ' ' + b[Math.floor(Math.random() * b.length)];
+}
+// 탭마다 다른 플레이어 (새로고침해도 유지)
+const ME = {
+  pid: sessionStorage.getItem('flags-pid') || (() => { const p = 'p' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('flags-pid', p); return p; })(),
+  name: localStorage.getItem('flags-name') || randomName()
+};
+function setMyName(n) { ME.name = cleanName(n); try { localStorage.setItem('flags-name', ME.name); } catch {} }
+
+let curScreen = '', uiIv = null;
+function stopUi() { clearInterval(uiIv); uiIv = null; }
+function startUi(fn) { stopUi(); fn(); uiIv = setInterval(fn, 250); }
+function setScreen(name, htmlFn, bind) { if (curScreen === name) return false; stopUi(); curScreen = name; $app.innerHTML = htmlFn(); bind && bind(); return true; }
+function banner(msg) { const b = document.getElementById('banner'); b.textContent = msg || ''; b.style.display = msg ? 'block' : 'none'; }
+function openModal(html, bind) {
+  closeModal();
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="mbox"><button class="x" aria-label="닫기">×</button>${html}</div>`;
+  document.body.appendChild(m);
+  m.querySelector('.x').onclick = closeModal;
+  m.addEventListener('click', e => { if (e.target === m) closeModal(); });
+  bind && bind(m);
+}
+function closeModal() { document.querySelectorAll('.modal').forEach(x => x.remove()); }
+function showMsg(msg) { stopRunner(); curScreen = 'msg'; stopUi(); $app.innerHTML = `<div class="panel"><h2>${esc(msg)}</h2><p class="muted">잠시만 기다려 주세요.</p></div>`; }
+function showError(msg) {
+  stopRunner(); stopUi(); curScreen = 'err'; banner('');
+  $app.innerHTML = `<div class="panel"><div class="tag">알림</div><h2>${esc(msg)}</h2><div class="row"><button class="btn primary" id="homeBtn">처음으로</button></div></div>`;
+  document.getElementById('homeBtn').onclick = () => { leaveOnline(); renderHome(); };
+}
+
+/* ================= 라운드 진행기 (보기 → 고르기) ================= */
+let runner = null;
+function stopRunner() { if (runner) { clearInterval(runner.iv); runner = null; } }
+function startRunner(opts) {
+  stopRunner(); stopUi(); closeModal();
+  const d = DIFF[opts.dk];
+  preload([...opts.def.shown, ...opts.def.grid]);
+  const r = runner = { ...opts, d, picks: new Set(), submitted: !!opts.submitted, key: opts.key, lastKey: null, lastSide: null, answerStart: opts.startAt + opts.tm.show };
+  curScreen = 'game-' + opts.key;
+  $app.innerHTML = `<div class="game ${opts.side ? '' : 'nosb'}">
+    <div class="gtop"><div class="gtitle">${esc(opts.title)}</div><div class="gsub" id="gsub"></div></div>
+    <div class="bar"><div id="barfill"></div></div>
+    <div id="stage" class="stage"></div>
+    <div id="side" class="side"></div></div>`;
+  r.iv = setInterval(() => tick(r), 40); tick(r);
+}
+function tick(r) {
+  if (runner !== r) return;
+  const stage = document.getElementById('stage'); if (!stage) return;
+  const now = Date.now(), tm = r.tm, d = r.d;
+  if (r.side) { const s = r.side(r); if (s !== r.lastSide) { document.getElementById('side').innerHTML = s; r.lastSide = s; } }
+  let key, html = '', bar = 0, sub = '';
+  if (now < r.startAt) {
+    const sec = Math.ceil((r.startAt - now) / 1000);
+    key = 'cd' + sec;
+    html = `<div class="countdown"><div class="cdn">${sec}</div><p class="muted">국기 ${d.n}장이 ${d.reps}번 지나가요. 눈을 크게 뜨고 잘 기억해요!</p></div>`;
+    sub = '준비~';
+  } else if (now < r.answerStart) {
+    const t = now - r.startAt, perRep = d.n * tm.card, repLen = perRep + tm.gap;
+    const rep = Math.floor(t / repLen), w = t - rep * repLen;
+    bar = t / tm.show * 100;
+    if (w >= perRep) {
+      key = 'gap' + rep; html = `<div class="flagbox"><div class="gapmsg">한 번 더 볼게요! (${rep + 2}/${d.reps})</div></div>`;
+      sub = `${rep + 1}/${d.reps}회차 끝`;
+    } else {
+      const idx = Math.floor(w / tm.card), blank = (w - idx * tm.card) > tm.card - tm.blank;
+      key = `f${rep}-${idx}-${blank}`;
+      html = `<div class="flagbox">${blank ? '' : `<img class="bigflag" src="${flagUrl(r.def.shown[idx])}" alt="">`}</div>
+        <div class="dots">${r.def.shown.map((_, i) => `<i class="${i === idx ? 'on' : i < idx ? 'past' : ''}"></i>`).join('')}</div>`;
+      sub = `${rep + 1}/${d.reps}회차 · ${idx + 1}/${d.n}장`;
+    }
+  } else if (!r.submitted && now < r.answerStart + tm.answer) {
+    key = 'ans';
+    bar = (1 - (now - r.answerStart) / tm.answer) * 100;
+    sub = `남은 시간 ${Math.ceil((r.answerStart + tm.answer - now) / 1000 * tm.speed)}초`;
+  } else if (!r.submitted) {
+    r.submitted = true;
+    if (r.mode === 'solo') { r.onSubmit([...r.picks], 60); return; }
+    r.timedOut = true; key = 'wait';
+  } else {
+    key = 'wait';
+    sub = now < r.answerStart + tm.answer ? `남은 시간 ${Math.ceil((r.answerStart + tm.answer - now) / 1000 * tm.speed)}초` : '채점 중';
+  }
+  const bf = document.getElementById('barfill'); bf.style.width = Math.max(0, Math.min(100, bar)) + '%';
+  bf.classList.toggle('warn', now >= r.answerStart && r.answerStart + tm.answer - now < 10000 / tm.speed);
+  document.getElementById('gsub').textContent = sub;
+  if (key === r.lastKey) return;
+  r.lastKey = key;
+  if (key === 'ans') return renderAnswer(r, stage);
+  if (key === 'wait') {
+    html = r.timedOut
+      ? `<div class="waitmsg"><h3>앗, 시간이 끝났어요</h3><p class="muted">제출 버튼을 안 눌러서 이번 판은 0점이에요.<br>다음 판엔 꼭 눌러요! 결과를 기다리는 중…</p></div>`
+      : `<div class="waitmsg"><h3>제출 완료!</h3><p class="muted">친구들이 다 고를 때까지 조금만 기다려요…</p></div>`;
+  }
+  stage.innerHTML = html;
+}
+function renderAnswer(r, stage) {
+  const d = r.d;
+  stage.innerHTML = `<div class="pickinfo"><div>아까 본 국기를 골라요 · <b id="pc">0</b> / ${d.pick}장</div>
+    <button class="btn primary" id="submitBtn">다 골랐어요!</button></div>
+    <div class="grid" style="--cols:${d.cols}">${r.def.grid.map(c => `<button class="cell" data-c="${c}"><img src="${flagUrl(c)}" alt=""></button>`).join('')}</div>
+    <div class="toast" id="toast"></div>`;
+  stage.querySelectorAll('.cell').forEach(b => b.onclick = () => {
+    const c = b.dataset.c, toast = document.getElementById('toast');
+    if (r.picks.has(c)) r.picks.delete(c);
+    else if (r.picks.size >= d.pick) { toast.textContent = `최대 ${d.pick}장까지 고를 수 있어요. 다른 걸 빼고 고르세요.`; return; }
+    else r.picks.add(c);
+    toast.textContent = '';
+    b.classList.toggle('sel', r.picks.has(c));
+    document.getElementById('pc').textContent = r.picks.size;
+  });
+  document.getElementById('submitBtn').onclick = () => {
+    if (r.submitted) return;
+    r.submitted = true;
+    const time = Math.min(60, (Date.now() - r.answerStart) / 1000 * r.tm.speed);
+    r.onSubmit([...r.picks], Math.round(time * 100) / 100);
+  };
+}
+function revealBlock(def, picks, dk) {
+  const ans = new Set(def.answers), p = new Set(picks);
+  return `<div class="legend"><span class="lg hit">맞았어요</span><span class="lg miss">놓쳤어요</span><span class="lg wrong">아니었어요</span></div>
+  <div class="grid rv" style="--cols:${DIFF[dk].cols}">${def.grid.map(c => {
+    const cls = ans.has(c) ? (p.has(c) ? 'hit' : 'miss') : (p.has(c) ? 'wrong' : 'dim');
+    return `<div class="cell ${cls}" title="${esc(NAME[c])}"><img src="${flagUrl(c)}" alt=""><span class="nm">${esc(NAME[c])}</span></div>`;
+  }).join('')}</div>
+  <div class="muted small" style="margin-top:14px">아까 지나간 국기 ${def.shown.length}장 (노란 테두리가 정답이에요)</div>
+  <div class="shownrow">${def.shown.map(c => `<div class="sf ${ans.has(c) ? 'ans' : ''}"><img src="${flagUrl(c)}" alt=""><span>${esc(NAME[c])}</span></div>`).join('')}</div>`;
+}
+
+
+/* ================= 꾸미기 (별, 칭찬, 꽃가루) ================= */
+function starsHtml(score, max) { const n = max ? Math.round(score / max * 3) : 0; return '<span class="stars" aria-label="별 ' + n + '개">' + '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i></span>'; }
+function cheerText(score, max) { const r = max ? score / max : 0; return r >= 1 ? '완벽! 하나도 놓치지 않았어요.' : r >= 0.8 ? '대단해요! 거의 다 기억했어요.' : r >= 0.6 ? '좋아요! 조금만 더 집중!' : r >= 0.3 ? '아직 기회는 남아 있어요.' : '다음 판에서 역전해 봐요!'; }
+function confetti(n = 70) {
+  const box = document.createElement('div'); box.className = 'confetti';
+  const colors = ['#e0283c', '#ff4a5c', '#d8ac55', '#f1cf86', '#ffffff', '#a5101f'];
+  for (let i = 0; i < n; i++) { const p = document.createElement('i'); p.style.left = Math.random() * 100 + 'vw'; p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (1.8 + Math.random() * 1.6) + 's'; p.style.animationDelay = (Math.random() * .6) + 's'; box.appendChild(p); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 4200);
+}
+
+/* ================= 홈 / 모달 ================= */
+function renderHome() {
+  stopRunner(); closeModal(); banner(''); curScreen = '';
+  const date = todayStr();
+  const daily = Object.keys(DIFF).map(k => { const v = lsGet(`flags-daily-${date}-${k}`); return v ? `${DIFF[k].label} ${v.score}점` : null; }).filter(Boolean);
+  const best = Object.keys(DIFF).map(k => { const v = lsGet(`flags-best-${k}`); return v ? `${DIFF[k].label} ${v.score}점` : null; }).filter(Boolean);
+  setScreen('home', () => `
+    <header class="hero"><svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+  <defs><linearGradient id="emg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1cf86"/><stop offset="1" stop-color="#a87b2c"/></linearGradient></defs>
+  <path d="M60 10 L102 34 V86 L60 110 L18 86 V34 Z" fill="#111015" stroke="url(#emg)" stroke-width="3"/>
+  <path d="M60 22 L92 40 V80 L60 98 L28 80 V40 Z" fill="none" stroke="#d8ac55" stroke-opacity=".35" stroke-width="1"/>
+</svg><div class="kicker">Memory Game</div>
+      <h1>국기 기억 대결<span>FLAG MEMORY DUEL</span></h1><p class="quote">스쳐 간 국기를 끝까지 기억하는 사람이 이긴다.</p><div class="fan">데블스 플랜 시즌3 「만국기」 룰 · 팬메이드</div></header>
+    <div class="menu">
+      <button class="card c-daily" data-act="daily" data-no="01"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="20" rx="2"/><path d="M5 13h22M11 4v6M21 4v6"/><path d="M16 16l1.4 2.9 3.1.4-2.3 2.1.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z" fill="currentColor" stroke-width="1"/></svg></div><b>오늘의 도전</b><span>${date} · 오늘은 모두 같은 문제</span><em>${daily.length ? '오늘 점수: ' + daily.join(', ') : ''}</em></button>
+      <button class="card c-solo" data-act="solo" data-no="02"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.8" fill="currentColor"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5"/></svg></div><b>혼자 연습</b><span>혼자서 세 판 · 난이도는 내 맘대로</span><em>${best.length ? '내 최고: ' + best.join(', ') : ''}</em></button>
+      <button class="card c-create" data-act="create" data-no="03"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 27V8M7 8h15l-3.5 5 3.5 5H7"/><path d="M4 27h8"/><circle cx="24" cy="24" r="3"/><path d="M19.5 30c.5-2.5 2.3-3.5 4.5-3.5s4 1 4.5 3.5"/></svg></div><b>방 만들기</b><span>친구들과 실시간 대결 · 최대 100명</span></button>
+      <button class="card c-join" data-act="join" data-no="04"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="16" r="6"/><circle cx="11" cy="16" r="1.8" fill="currentColor"/><path d="M17 16h11M24 16v4M28 16v3"/></svg></div><b>코드로 입장</b><span>친구가 알려준 숫자 8개</span></button>
+      <button class="card c-rules" data-act="rules" data-no="05"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7c4-2 8-2 11 1v19c-3-3-7-3-11-1z"/><path d="M27 7c-4-2-8-2-11 1v19c3-3 7-3 11-1z"/></svg></div><b>어떻게 해요?</b><span>처음이라면 여기부터!</span></button>
+    </div>
+    <footer>국기 그림: flag-icons (MIT) · 온라인 연결: Firebase · 서버 채점</footer>`, () => {
+    $app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => ({ daily: () => pickModal('daily'), solo: () => pickModal('solo'), create: () => pickModal('create'), join: joinModal, rules: rulesModal })[b.dataset.act]());
+  });
+}
+function diffOptions(sel) {
+  return `<div class="opts">${Object.entries(DIFF).map(([k, d]) => `<label class="opt"><input type="radio" name="dk" value="${k}" ${k === sel ? 'checked' : ''}>
+    <b>${d.label}</b><span>${d.desc}</span><small>${d.n}장 · ${d.grid}장 중 ${d.pick}장 · ${d.sec}초씩 ${d.reps}번</small></label>`).join('')}</div>`;
+}
+function pickModal(mode) {
+  const title = { daily: '오늘의 도전', solo: '혼자 연습', create: '방 만들기' }[mode];
+  const desc = { daily: '매일 새 문제가 나와요. 오늘은 친구들도 나와 똑같은 문제를 풀어요. 처음 한 번만 점수가 기록돼요.', solo: '세 판을 풀고 점수를 더해요. 내 최고 기록을 깨 볼까요?', create: '모두 같은 국기를 동시에 봐요. 세 판 점수를 더해서 1등이 여러 명이면 그 친구들끼리 한 판 더!' }[mode];
+  openModal(`<h3>${title}</h3><p class="muted">${desc}</p>
+    ${mode === 'create' ? `<h4>최대 인원</h4><div class="seg">${[2, 4, 6, 10, 30, 100].map(n => `<label><input type="radio" name="size" value="${n}" ${n === 100 ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div>
+    <label class="field sizefield">원하는 인원 직접 적기 (2~100명)<span class="sizebox"><input id="sizeIn" type="number" min="2" max="100" step="1" inputmode="numeric" value="100"><b>명</b></span></label><div class="toast" id="szerr"></div>
+    <label class="chk"><input type="checkbox" id="facilIn"><span><b>나는 진행만 할게요</b><small>방을 만든 사람은 게임에 참가하지 않고 진행자 화면을 봐요. 제출 현황과 순위가 크게 나와서 Zoom 화면 공유에 좋아요. 인원에도 안 들어가요.</small></span></label>` : ''}
+    <h4>난이도</h4>${diffOptions('normal')}
+    <div class="row"><button class="btn primary big" id="go">${mode === 'create' ? '방 만들기' : '시작!'}</button></div>`, m => {
+    const sIn = m.querySelector('#sizeIn');
+    if (sIn) {
+      m.querySelectorAll('input[name=size]').forEach(r => r.onchange = () => { sIn.value = r.value; m.querySelector('#szerr').textContent = ''; });
+      sIn.oninput = () => { m.querySelector('#szerr').textContent = ''; m.querySelectorAll('input[name=size]').forEach(r => r.checked = r.value === sIn.value.trim()); };
+    }
+    m.querySelector('#go').onclick = () => {
+      const dk = m.querySelector('input[name=dk]:checked').value;
+      if (mode === 'create') {
+        const raw = m.querySelector('#sizeIn').value.trim(), size = Number(raw);
+        if (!/^\d+$/.test(raw) || size < 2 || size > 100) { m.querySelector('#szerr').textContent = '인원은 2명부터 100명까지 숫자로 적어 주세요.'; m.querySelector('#sizeIn').focus(); return; }
+        const facil = !!(m.querySelector('#facilIn') && m.querySelector('#facilIn').checked);
+        closeModal(); createRoom(dk, size, facil);
+      }
+      else { closeModal(); startSolo(dk, mode === 'daily'); }
+    };
+  });
+}
+function joinModal(prefill = '') {
+  openModal(`<h3>코드로 입장</h3><p class="muted">친구가 알려준 숫자 8개를 써 주세요.</p>
+    <input class="codein" id="codeIn" inputmode="numeric" maxlength="9" placeholder="0000 0000" value="${esc(prefill)}">
+    <label class="field">내 이름<input id="nmIn" maxlength="12" value="${esc(ME.name)}"></label>
+    <div class="toast" id="jerr"></div>
+    <div class="row"><button class="btn primary big" id="jgo">들어가기</button></div>`, m => {
+    const inp = m.querySelector('#codeIn'); inp.focus();
+    const go = () => {
+      const code = inp.value.replace(/\D/g, '');
+      if (code.length !== 8) { m.querySelector('#jerr').textContent = '코드는 숫자 8자리예요.'; return; }
+      setMyName(m.querySelector('#nmIn').value); closeModal(); joinRoom(code);
+    };
+    m.querySelector('#jgo').onclick = go;
+    inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+  });
+}
+function rulesModal() {
+  openModal(`<h3>어떻게 해요?</h3><div class="rules">
+    <p><span class="num">1</span><b>잘 보기</b><br>국기가 한 장씩 휙휙 지나가요. 같은 국기들이 같은 순서로 몇 번 더 나오니까 눈을 크게 뜨고 기억해요.</p>
+    <p><span class="num">2</span><b>찾아내기</b><br>국기가 잔뜩 깔리면, 아까 봤던 국기를 콕콕 눌러요. 정답 개수만큼 고를 수 있고, 한 번 더 누르면 취소돼요. 시간은 60초!</p>
+    <p><span class="num">3</span><b>점수</b><br>맞힌 국기 하나에 1점이에요. 틀려도 점수가 깎이지 않으니 걱정 마요. 세 판 점수를 모두 더해요.</p>
+    <p><span class="num">4</span><b>시간이 다 되면?</b><br>혼자 할 때는 그때까지 고른 국기로 채점해요. 친구들과 대결할 때는 <b style="font-size:16px">다 골랐어요!</b> 버튼을 꼭 눌러야 점수가 들어가요.</p>
+    <p><span class="num">5</span><b>1등이 여러 명이면?</b><br>그 친구들끼리 한 판 더 해요. 더 많이 맞힌 친구, 똑같으면 더 빨리 낸 친구가 이겨요.</p>
+    <p class="muted small">나오는 국기: 유엔 회원국 193개국 + 바티칸, 팔레스타인 (모두 ${CODES.length}개) · 국기 그림: flag-icons (MIT)</p></div>`);
+}
+
+/* ================= 혼자 도전 / 오늘의 문제 ================= */
+let solo = null;
+function startSolo(dk, daily) {
+  const date = todayStr();
+  solo = { dk, daily, date, round: 0, results: [], already: daily && !!lsGet(`flags-daily-${date}-${dk}`),
+    seedBase: daily ? `daily-${date}` : 'solo-' + Math.random().toString(36).slice(2) };
+  soloRound();
+}
+function soloRound() {
+  const s = solo, def = generateRound(`${s.seedBase}-r${s.round}`, s.dk), tm = timing(s.dk, SPEED);
+  startRunner({ key: 'solo' + s.round + Math.random(), def, dk: s.dk, tm, startAt: Date.now() + tm.countdown, mode: 'solo',
+    title: `${s.daily ? '오늘의 도전' : '혼자 연습'} · ${DIFF[s.dk].label} · ${s.round + 1} / 3 라운드`,
+    onSubmit: (picks, time) => {
+      const ans = new Set(def.answers);
+      s.results.push({ def, picks, time, score: picks.filter(c => ans.has(c)).length });
+      stopRunner(); soloReveal();
+    } });
+}
+function soloReveal() {
+  const s = solo, last = s.results[s.results.length - 1], d = DIFF[s.dk];
+  const total = s.results.reduce((a, x) => a + x.score, 0);
+  setScreen('soloRv' + s.round, () => `<div class="panel wide"><div class="tag">${s.round + 1} / 3 라운드 결과</div>
+    ${starsHtml(last.score, d.pick)}<p class="cheer">${cheerText(last.score, d.pick)}</p><h2>${last.score} / ${d.pick}장 맞혔어요 <span class="muted bigtxt">· ${last.time.toFixed(1)}초 · 지금까지 ${total}점</span></h2>
+    ${revealBlock(last.def, last.picks, s.dk)}
+    <div class="row"><button class="btn primary big" id="next">${s.round < 2 ? '다음 판으로!' : '최종 점수 보기'}</button><button class="btn ghost" id="quit">그만할래요</button></div></div>`, () => {
+    if (last.score === d.pick) confetti(40);
+    document.getElementById('next').onclick = () => { if (s.round < 2) { s.round++; soloRound(); } else soloFinal(); };
+    document.getElementById('quit').onclick = renderHome;
+  });
+}
+function soloFinal() {
+  const s = solo, d = DIFF[s.dk];
+  const score = s.results.reduce((a, x) => a + x.score, 0), time = s.results.reduce((a, x) => a + x.time, 0);
+  const rec = { score, time: Math.round(time * 10) / 10 };
+  let note = '', newBest = false;
+  if (s.daily) {
+    if (s.already) note = '오늘 점수는 이미 있어서 이번 판은 연습으로 쳤어요.';
+    else { lsSet(`flags-daily-${s.date}-${s.dk}`, rec); note = '오늘의 점수로 저장했어요!'; }
+  } else {
+    const best = lsGet(`flags-best-${s.dk}`);
+    if (!best || score > best.score || (score === best.score && rec.time < best.time)) { lsSet(`flags-best-${s.dk}`, rec); note = '내 최고 기록 달성!'; newBest = true; }
+    else note = `내 최고 기록: ${best.score}점 · ${best.time}초`;
+  }
+  setScreen('soloFinal', () => `<div class="panel"><div class="tag">${s.daily ? '오늘의 도전' : '혼자 연습'} · ${d.label}</div>
+    <h2>최종 점수</h2>${starsHtml(score, d.pick * 3)}<div class="scorebig">${score} <span class="muted bigtxt">/ ${d.pick * 3}</span></div>
+    <p class="cheer">${cheerText(score, d.pick * 3)}</p>
+    <p class="muted">고르는 데 걸린 시간 ${rec.time}초 · ${note}</p>
+    <table class="tbl"><tr><th>판</th><th>맞힌 개수</th><th>걸린 시간</th></tr>${s.results.map((x, i) => `<tr><td>${i + 1}</td><td>${x.score} / ${d.pick}</td><td>${x.time.toFixed(1)}초</td></tr>`).join('')}</table>
+    <div class="row"><button class="btn primary big" id="again">한 번 더!</button><button class="btn ghost" id="home">처음으로</button></div></div>`, () => {
+    if (newBest || score >= d.pick * 3 * 0.8) confetti();
+    document.getElementById('again').onclick = () => startSolo(s.dk, s.daily);
+    document.getElementById('home').onclick = renderHome;
+  });
+}
+
+/* ================= 온라인 대전 (Firebase Realtime Database + Cloud Functions) ================= */
+// 게임 진행, 채점, 점수 기록은 서버 함수(functions/index.js)가 한다. 브라우저는 "진행해 주세요"(tick) 요청과 자기 답 제출만 한다.
+// 데이터 구조
+// codes/{8자리}                 -> roomId
+// rooms/{roomId}/meta           -> { code, dk, max, speed, hostPid, createdAt }
+// rooms/{roomId}/state          -> { phase, roundKey, label, seed, startAt, deadline, revealUntil, parts:{pid:true}, round, tb, winners }
+// rooms/{roomId}/players/{pid}  -> { name, online, joinedAt }
+// rooms/{roomId}/submitted/{rk}/{pid} -> true            (누가 냈는지만, 모두가 구독)
+// subs/{roomId}/{rk}/{pid}            -> { p:[picks], at } (쓰기만 가능, 서버만 읽어서 채점)
+// rooms/{roomId}/results/{rk}   -> { label, tb, seed, r:{pid:{s,t,p}} }  (t = -1 이면 미제출)
+// rooms/{roomId}/totals/{pid}   -> { s, t }
+const Net = { roomId: null, uid: null, offset: 0, connected: false, meta: null, state: null, players: {}, totals: {}, results: {}, submitted: {},
+  unsubs: [], subUnsub: null, subRk: null, loop: null, hostOfflineSince: 0, renderQueued: false, dueSince: 0, lastTick: 0, ticking: false, lastClaim: 0 };
+let fbApp, auth, db, fns, fbReady = null;
+const call = (name, data) => httpsCallable(fns, name)(data).then(r => r.data);
+
+function ensureFb() {
+  if (fbReady) return fbReady;
+  fbReady = (async () => {
+    fbApp = initializeApp(FIREBASE_CONFIG);
+    auth = getAuth(fbApp);
+    // 기본: 브라우저마다 계정 1개를 계속 재사용 (익명 계정 생성 한도: 같은 IP에서 시간당 100개)
+    // ?multitab=1 이면 탭마다 다른 플레이어 (테스트용)
+    await setPersistence(auth, new URLSearchParams(location.search).has('multitab') ? browserSessionPersistence : browserLocalPersistence);
+    const cred = auth.currentUser ? { user: auth.currentUser } : await signInAnonymously(auth);
+    Net.uid = ME.pid = cred.user.uid;
+    db = getDatabase(fbApp);
+    fns = getFunctions(fbApp, 'asia-southeast1');
+    onValue(ref(db, '.info/serverTimeOffset'), s => { Net.offset = s.val() || 0; });
+    onValue(ref(db, '.info/connected'), s => {
+      Net.connected = s.val() === true;
+      if (!Net.roomId) return;
+      if (Net.connected) { banner(''); registerPresence(); }
+      else banner('서버 연결이 끊겨서 다시 연결하는 중…');
+    });
+    return Net.uid;
+  })().catch(e => { fbReady = null; throw e; });
+  return fbReady;
+}
+const serverNow = () => Date.now() + Net.offset;
+const randCode = () => String(Math.floor(10000000 + Math.random() * 90000000));
+const rRef = p => ref(db, `rooms/${Net.roomId}${p ? '/' + p : ''}`);
+const isHost = () => Net.meta && Net.meta.hostPid === Net.uid;
+const isFacil = () => !!(Net.meta && Net.meta.facil && Net.meta.facil === Net.uid);
+function qrSvg(text) {
+  if (typeof qrcode !== 'function') return '';
+  const q = qrcode(0, 'M'); q.addData(text); q.make();
+  return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: '입장 QR 코드' });
+}
+const onlinePids = () => Object.entries(Net.players || {}).filter(([, p]) => p.online).sort((a, b) => (a[1].joinedAt || 0) - (b[1].joinedAt || 0)).map(([pid]) => pid);
+const pnameOf = pid => (Net.players[pid] && Net.players[pid].name) || '?';
+const parts = () => Object.keys((Net.state && Net.state.parts) || {});
+const rankSort = obj => Object.entries(obj || {}).sort(([, a], [, b]) => b.s - a.s || (a.t < 0 ? 1e9 : a.t) - (b.t < 0 ? 1e9 : b.t));
+
+function registerPresence() {
+  const onl = rRef(`players/${Net.uid}/online`);
+  onDisconnect(onl).set(false);
+  set(onl, true).catch(() => {});
+}
+async function withFb(fn) {
+  showMsg('서버에 연결하는 중…');
+  try { await ensureFb(); await fn(); }
+  catch (e) { console.error(e); leaveOnline(); showError('서버 연결에 실패했어요: ' + (e.code || e.message)); }
+}
+
+// ---------- 방 만들기 / 참가 ----------
+function createRoom(dk, max, facilitator = false) {
+  withFb(async () => {
+    const { roomId } = await call('createRoom', { dk, max, name: ME.name, speed: SPEED, facilitator });
+    enterRoom(roomId);
+  });
+}
+function joinRoom(code) {
+  withFb(async () => {
+    const roomId = (await get(ref(db, 'codes/' + code))).val();
+    if (!roomId) { leaveOnline(); showError('방을 찾을 수 없어요. 입장 코드를 확인해 주세요.'); return; }
+    const [metaS, playersS] = await Promise.all([get(ref(db, `rooms/${roomId}/meta`)), get(ref(db, `rooms/${roomId}/players`))]);
+    const meta = metaS.val(), players = playersS.val() || {};
+    if (!meta) { leaveOnline(); showError('없어진 방이에요.'); return; }
+    if (!players[Net.uid]) {
+      const online = Object.entries(players).filter(([pid, p]) => p.online && pid !== meta.facil).length;
+      if (online >= meta.max) { leaveOnline(); showError(`방이 꽉 찼어요 (최대 ${meta.max}명).`); return; }
+      await set(ref(db, `rooms/${roomId}/players/${Net.uid}`), { name: ME.name, online: true, joinedAt: serverTimestamp() });
+    }
+    enterRoom(roomId);
+  });
+}
+function enterRoom(roomId) {
+  Net.roomId = roomId;
+  history.replaceState(null, '', location.pathname + location.search + '#room=' + roomId);
+  registerPresence();
+  const sub = (p, fn) => Net.unsubs.push(onValue(rRef(p), s => { fn(s.val()); queueRender(); }));
+  sub('meta', v => Net.meta = v);
+  sub('state', v => { Net.state = v; watchSubmitted(); });
+  sub('players', v => Net.players = v || {});
+  sub('totals', v => Net.totals = v || {});
+  sub('results', v => Net.results = v || {});
+  Net.loop = setInterval(driverTick, 500);
+}
+function watchSubmitted() {
+  const rk = Net.state && Net.state.roundKey;
+  if (rk === Net.subRk) return;
+  if (Net.subUnsub) Net.subUnsub();
+  Net.subRk = rk; Net.submitted = {};
+  Net.subUnsub = onValue(rRef(`submitted/${rk}`), s => { Net.submitted = s.val() || {}; queueRender(); });
+}
+function leaveOnline() {
+  clearInterval(Net.loop);
+  Net.unsubs.forEach(u => u()); if (Net.subUnsub) Net.subUnsub();
+  if (Net.roomId && db) {
+    const me = rRef(`players/${Net.uid}`), onl = rRef(`players/${Net.uid}/online`);
+    onDisconnect(onl).cancel();
+    if (Net.state && Net.state.phase === 'lobby') set(me, null).catch(() => {}); else set(onl, false).catch(() => {});
+  }
+  Object.assign(Net, { roomId: null, meta: null, state: null, players: {}, totals: {}, results: {}, submitted: {}, unsubs: [], subUnsub: null, subRk: null, loop: null, busy: false, hostOfflineSince: 0 });
+  if (location.hash.startsWith('#room=')) history.replaceState(null, '', location.pathname + location.search);
+  stopRunner(); banner('');
+}
+function queueRender() {
+  if (Net.renderQueued) return;
+  Net.renderQueued = true;
+  setTimeout(() => { Net.renderQueued = false; renderOnline(); }, 30);
+}
+
+// ---------- 진행 요청 ----------
+// 진행할 때가 되면(마감, 전원 제출, 결과 공개 끝) 방장이 서버에 tick을 보낸다.
+// 4초 넘게 안 넘어가면 먼저 들어온 3명까지 대신 보낸다. 서버는 중복 요청을 알아서 무시한다.
+async function driverTick() {
+  const st = Net.state;
+  if (!st || !Net.meta || !Net.connected) return;
+  if (!isHost()) maybeTakeOver();
+  const now = serverNow();
+  let due = false;
+  if (st.phase === 'play') {
+    const pending = parts().filter(pid => Net.players[pid] && Net.players[pid].online && !Net.submitted[pid]);
+    due = !pending.length || now >= st.deadline;
+  } else if (st.phase === 'reveal') due = now >= st.revealUntil;
+  else if (st.phase === 'scoring' || st.phase === 'advancing') due = now - (st.claimedAt || 0) > 16000;
+  if (!due) { Net.dueSince = 0; return; }
+  if (!Net.dueSince) Net.dueSince = Date.now();
+  const idx = onlinePids().indexOf(Net.uid);
+  const mayCall = isHost() || (Date.now() - Net.dueSince > 1500 && idx >= 0 && idx < 3); // 방장 탭이 뒤에 가려져 느려져도 1.5초 뒤 참가자가 대신 진행
+  if (!mayCall || Net.ticking || Date.now() - Net.lastTick < 2000) return;
+  Net.ticking = true; Net.lastTick = Date.now();
+  try { await call('tick', { roomId: Net.roomId }); } catch (e) { console.warn('tick', e); } finally { Net.ticking = false; }
+}
+// 방장이 3초 넘게 오프라인이면 서버에 방장 승계를 요청 (서버가 "가장 먼저 들어온 온라인 플레이어"인지 확인)
+function maybeTakeOver() {
+  const host = Net.players[Net.meta.hostPid];
+  if (host && host.online) { Net.hostOfflineSince = 0; return; }
+  if (!Net.hostOfflineSince) { Net.hostOfflineSince = Date.now(); return; }
+  if (Date.now() - Net.hostOfflineSince < 3000 || onlinePids()[0] !== Net.uid || Date.now() - Net.lastClaim < 5000) return;
+  Net.lastClaim = Date.now();
+  call('claimHost', { roomId: Net.roomId }).catch(e => console.warn('claimHost', e));
+}
+async function hostStartGame() {
+  const btn = document.getElementById('startBtn'); if (btn) btn.disabled = true;
+  try { await call('startGame', { roomId: Net.roomId }); }
+  catch (e) { const n = document.getElementById('lobbyNote'); if (n) n.textContent = e.message; if (btn) btn.disabled = false; }
+}
+async function hostReset() {
+  try { await call('resetRoom', { roomId: Net.roomId }); } catch (e) { console.warn('reset', e); }
+}
+
+// ---------- 화면 ----------
+function renderOnline() {
+  const st = Net.state;
+  if (!Net.roomId || !st || !Net.meta) return;
+  const mine = !!(st.parts && st.parts[Net.uid]);
+  if (st.phase === 'lobby') { stopRunner(); renderLobby(); }
+  else if (st.phase === 'play' || st.phase === 'scoring') {
+    if (mine) { if (!runner || runner.key !== st.roundKey) { if (st.phase === 'play') startOnlineRunner(); } }
+    else { stopRunner(); if (isFacil()) renderFacil(); else renderSpectate(); }
+  }
+  else if ((st.phase === 'reveal' || st.phase === 'advancing') && Net.results[st.roundKey]) { stopRunner(); renderOnlineReveal(); }
+  else if (st.phase === 'final') { stopRunner(); renderOnlineFinal(); }
+}
+function renderLobby() {
+  const meta = Net.meta;
+  const link = location.origin + location.pathname + '#join=' + meta.code;
+  setScreen('lobby', () => `<div class="panel">
+    <div class="tag">실시간 대결 · ${DIFF[meta.dk].label} · 최대 ${meta.max}명</div>
+    <h2>대기실</h2>
+    <p class="muted">${meta.facil ? '진행자가 시작을 누르면 지금 들어와 있는 친구 모두 함께 시작해요. 진행자는 게임에 참가하지 않아요.' : '방장이 시작을 누르면 지금 들어와 있는 친구 모두 함께 시작해요!'}</p>
+    <div class="codebox"><div><div class="muted small">입장 코드</div><div class="code">${fmtCode(meta.code)}</div>
+      <div class="row tight"><button class="btn" id="copyCode">코드 복사</button><button class="btn" id="bigQr">QR 크게 보기</button></div></div>
+      <div class="qrwrap" title="휴대폰 카메라로 찍으면 바로 들어와요">${qrSvg(link)}</div></div>
+    ${location.protocol.startsWith('http') ? `<div class="linkbox"><input readonly value="${esc(link)}"><button class="btn" id="copyLink">링크 복사</button></div>` : ''}
+    <div class="lobbyhead"><b id="pcount"></b><span class="muted small" id="hostName"></span></div>
+    <div class="chips" id="plist"></div>
+    <label class="field">내 이름<input id="nameIn" maxlength="12" value="${esc(ME.name)}"></label>
+    <div class="row"><button class="btn primary big" id="startBtn">시작</button><button class="btn ghost" id="leaveBtn">나가기</button></div>
+    <p class="muted small" id="lobbyNote"></p></div>`, () => {
+    const copy = (txt, btn) => navigator.clipboard?.writeText(txt).then(() => { const o = btn.textContent; btn.textContent = '복사됨'; setTimeout(() => btn.textContent = o, 1200); });
+    document.getElementById('copyCode').onclick = e => copy(Net.meta.code, e.target);
+    const cl = document.getElementById('copyLink'); if (cl) cl.onclick = e => copy(link, e.target);
+    document.getElementById('bigQr').onclick = () => openModal(`<h3>휴대폰으로 찍어서 들어오세요</h3><div class="qrbig">${qrSvg(link)}</div>
+      <div class="codebox center"><div><div class="muted small">또는 flags-duel.web.app 에서 [코드로 입장]</div><div class="code">${fmtCode(Net.meta.code)}</div></div></div>`, mm => mm.querySelector('.mbox').classList.add('qrmodal'));
+    document.getElementById('nameIn').onchange = e => { setMyName(e.target.value); e.target.value = ME.name; set(rRef(`players/${Net.uid}/name`), ME.name); };
+    document.getElementById('startBtn').onclick = () => hostStartGame();
+    document.getElementById('leaveBtn').onclick = () => { leaveOnline(); renderHome(); };
+  });
+  const all = onlinePids(), pids = all.filter(p => p !== meta.facil), facilOn = all.includes(meta.facil);
+  document.getElementById('pcount').textContent = `${pids.length} / ${meta.max}명 접속 중${facilOn ? ' · 진행자 1명' : ''}`;
+  document.getElementById('hostName').textContent = `${meta.facil === meta.hostPid ? '진행자' : '방장'}: ${pnameOf(meta.hostPid)}`;
+  document.getElementById('plist').innerHTML = all.map(pid => `<span class="chip ${pid === Net.uid ? 'me' : ''} ${pid === meta.facil ? 'facil' : ''}">${pid === meta.facil ? '<i>진행자</i>' : pid === meta.hostPid ? '<i>방장</i>' : ''}${esc(pnameOf(pid))}</span>`).join('');
+  const sb = document.getElementById('startBtn');
+  sb.style.display = isHost() ? '' : 'none';
+  sb.disabled = pids.length < 2;
+  document.getElementById('lobbyNote').textContent = isHost() ? (pids.length < 2 ? `참가자가 2명 이상 모이면 시작할 수 있어요${meta.facil === Net.uid ? ' (진행자는 빼고 세요)' : ''}.` : '준비되면 시작을 누르세요.') : (meta.facil ? '진행자가 시작하면 바로 게임이 시작돼요.' : '방장이 시작하면 바로 게임이 시작돼요.');
+}
+function topList(entries, n, fmt) {
+  const idx = entries.findIndex(([pid]) => pid === Net.uid);
+  let html = entries.slice(0, n).map(([pid, x], i) => fmt(pid, x, i + 1)).join('');
+  if (idx >= n) html += `<tr class="gap"><td colspan="4">⋯</td></tr>` + fmt(Net.uid, entries[idx][1], idx + 1);
+  return html;
+}
+const tTxt = t => t < 0 ? '미제출' : t.toFixed(1) + '초';
+function sideBoard() {
+  const st = Net.state; if (!st) return '';
+  const ps = parts(), done = ps.filter(p => Net.submitted[p]).length;
+  const tot = rankSort(Net.totals);
+  return `<div class="sb"><div class="sbh">${esc(st.label || '')}</div>
+    <div class="muted small">제출 ${done} / ${ps.length}명</div><div class="minibar"><div style="width:${ps.length ? done / ps.length * 100 : 0}%"></div></div>
+    <table class="tbl sm"><tr><th>#</th><th>누적 TOP</th><th>점수</th></tr>${topList(tot, 10, (pid, x, r) =>
+      `<tr class="${pid === Net.uid ? 'me' : ''}"><td>${r}</td><td>${esc(pnameOf(pid))}${Net.submitted[pid] ? ' ✓' : ''}</td><td>${x.s}</td></tr>`)}</table></div>`;
+}
+function startOnlineRunner() {
+  const st = Net.state, rk = st.roundKey;
+  startRunner({ key: rk, def: generateRound(st.seed, Net.meta.dk), dk: Net.meta.dk, tm: timing(Net.meta.dk, Net.meta.speed),
+    startAt: st.startAt - Net.offset, mode: 'online', title: `${st.label} · ${DIFF[Net.meta.dk].label}`,
+    submitted: !!Net.submitted[Net.uid],
+    // 답한 시간은 서버가 at(서버 시각)으로 계산한다
+    onSubmit: picks => update(ref(db), { [`subs/${Net.roomId}/${rk}/${Net.uid}`]: { p: picks, at: serverTimestamp() }, [`rooms/${Net.roomId}/submitted/${rk}/${Net.uid}`]: true }).catch(e => console.error(e)),
+    side: () => sideBoard() });
+}
+function renderFacil() {
+  const st = Net.state, d = DIFF[Net.meta.dk], tm = timing(Net.meta.dk, Net.meta.speed || 1);
+  const fresh = setScreen('facil' + st.roundKey, () => `<div class="game facil"><div class="gtop"><div class="gtitle">${esc(st.label || '')} · ${d.label}</div><div class="gsub">진행자 화면 · 게임에는 참가하지 않아요</div></div>
+    <div class="bar"><div id="fbar"></div></div>
+    <div class="stage fstage"><div class="fphase" id="fphase"></div><div class="ftime" id="ftime"></div>
+      <div class="fcount"><b id="fdone">0</b><span> / <span id="ftotal">0</span>명 제출</span></div><div class="minibar fmini"><div id="fmini"></div></div>
+      <p class="fwait" id="fwait"></p></div>
+    <div id="fboard"></div></div>`);
+  const ps = parts(), done = ps.filter(p => Net.submitted[p]).length;
+  const waiting = ps.filter(p => !Net.submitted[p] && Net.players[p] && Net.players[p].online);
+  document.getElementById('fdone').textContent = done;
+  document.getElementById('ftotal').textContent = ps.length;
+  document.getElementById('fmini').style.width = (ps.length ? done / ps.length * 100 : 0) + '%';
+  const inAnswer = serverNow() >= st.answerStart;
+  document.getElementById('fwait').innerHTML = inAnswer && waiting.length && waiting.length <= 40 ? '아직 고르는 중: ' + waiting.map(p => esc(pnameOf(p))).join(', ') : inAnswer && waiting.length ? `아직 고르는 중인 친구 ${waiting.length}명` : '';
+  document.getElementById('fboard').innerHTML = sideBoard();
+  if (!fresh) return;
+  startUi(() => {
+    const s = Net.state; if (!s || s.roundKey !== st.roundKey) return;
+    const now = serverNow(), ph = document.getElementById('fphase'), tt = document.getElementById('ftime'), bar = document.getElementById('fbar');
+    if (!ph) return;
+    let p = '', t = '', w = 0, warn = false;
+    if (s.phase === 'scoring') { p = '채점 중…'; w = 100; }
+    else if (now < s.startAt) { p = '곧 시작해요'; t = Math.ceil((s.startAt - now) / 1000 * tm.speed) + ''; }
+    else if (now < s.answerStart) {
+      const el = now - s.startAt, repLen = d.n * tm.card + tm.gap, rep = Math.min(d.reps - 1, Math.floor(el / repLen));
+      p = '국기 보는 중'; t = `${rep + 1} / ${d.reps}회차`; w = el / tm.show * 100;
+    } else {
+      const left = Math.max(0, (s.answerStart + tm.answer - now) / 1000 * tm.speed);
+      p = '국기 고르는 중'; t = '남은 시간 ' + Math.ceil(left) + '초'; w = left / 60 * 100; warn = left < 10;
+      if (!left) p = '시간 끝! 채점을 기다려요';
+    }
+    ph.textContent = p; tt.textContent = t; bar.style.width = Math.max(0, Math.min(100, w)) + '%'; bar.classList.toggle('warn', warn);
+    const fw = document.getElementById('fwait'); if (fw && now < s.answerStart) fw.textContent = '학생들 화면에 국기가 지나가고 있어요. 이 화면은 공유해도 답이 보이지 않아요.';
+  });
+}
+function renderSpectate() {
+  const st = Net.state;
+  curScreen = 'spec';
+  $app.innerHTML = `<div class="game"><div class="gtop"><div class="gtitle">${esc(st.label || '')} 진행 중</div></div>
+    <div class="stage"><div class="waitmsg"><h3>${st.tb ? '연장전 관전 중' : '관전 중'}</h3><p class="muted">${st.tb ? parts().map(p => esc(pnameOf(p))).join(' vs ') + '<br>점수가 같은 친구들끼리 한 판 더 하고 있어요.' : '게임 중간에 들어왔어요. 이번 판은 구경하고 다음 판부터 같이 해요!'}</p></div></div>
+    <div>${sideBoard()}</div></div>`;
+}
+function renderOnlineReveal() {
+  const st = Net.state, h = Net.results[st.roundKey], def = generateRound(h.seed, Net.meta.dk), mine = h.r[Net.uid];
+  const rr = rankSort(h.r), perfect = rr.filter(([, x]) => x.s === DIFF[Net.meta.dk].pick).length;
+  setScreen('reveal' + st.roundKey, () => `<div class="panel wide"><div class="tag">${esc(h.label)} 결과</div>
+    ${mine ? starsHtml(mine.s, DIFF[Net.meta.dk].pick) + '<p class="cheer">' + cheerText(mine.s, DIFF[Net.meta.dk].pick) + '</p>' : ''}<h2>${mine ? `${mine.s} / ${DIFF[Net.meta.dk].pick}장 맞혔어요` : isFacil() ? '정답 공개' : '이번 판은 구경했어요'} <span class="muted bigtxt">· 참가 ${rr.length}명 · 만점 ${perfect}명</span></h2>
+    <div class="cols"><div>${revealBlock(def, mine && mine.p ? mine.p : [], Net.meta.dk)}</div>
+    <div><table class="tbl"><tr><th>#</th><th>${esc(h.label)}</th><th>맞힘</th><th>시간</th></tr>${topList(rr, 10, (pid, x, r) =>
+      `<tr class="${pid === Net.uid ? 'me' : ''}"><td>${r}</td><td>${esc(pnameOf(pid))}</td><td>${x.s}</td><td>${tTxt(x.t)}</td></tr>`)}</table>
+    <table class="tbl"><tr><th>#</th><th>누적</th><th>점수</th><th>시간</th></tr>${topList(rankSort(Net.totals), 10, (pid, x, r) =>
+      `<tr class="${pid === Net.uid ? 'me' : ''}"><td>${r}</td><td>${esc(pnameOf(pid))}${Net.players[pid] && !Net.players[pid].online ? ' (나감)' : ''}</td><td>${x.s}</td><td>${x.t.toFixed(1)}초</td></tr>`)}</table>
+    <p class="muted" id="nextIn"></p></div></div></div>`);
+  startUi(() => { const el = document.getElementById('nextIn'); if (el && Net.state) el.textContent = `${Math.max(0, Math.ceil((Net.state.revealUntil - Net.offset - Date.now()) / 1000))}초 뒤 다음으로 넘어가요`; });
+}
+function renderOnlineFinal() {
+  const st = Net.state, w = Object.keys(st.winners || {}), ws = new Set(w);
+  const order = rankSort(Net.totals).sort(([a], [b]) => ws.has(b) - ws.has(a));
+  const myIdx = order.findIndex(([p]) => p === Net.uid);
+  const tbs = Object.values(Net.results).filter(h => h.tb);
+  setScreen('final' + st.roundKey, () => `<div class="panel"><div class="tag">최종 결과 · ${DIFF[Net.meta.dk].label} · ${order.length}명</div>
+    <h2>${ws.has(Net.uid) ? (setTimeout(() => confetti(), 60), w.length > 1 ? '공동 우승!' : '우승!') : myIdx >= 0 ? `${myIdx + 1}위` : isFacil() ? (setTimeout(() => confetti(), 60), '최종 결과 발표') : '게임 끝'}</h2>
+    <p class="bigtxt">${w.length > 1 ? '공동 우승' : '우승'}: <b>${w.map(p => esc(pnameOf(p))).join(', ')}</b></p>
+    <table class="tbl"><tr><th>#</th><th>이름</th><th>합계</th><th>답한 시간</th></tr>${topList(order, 20, (pid, x, r) =>
+      `<tr class="${pid === Net.uid ? 'me' : ''}"><td>${ws.has(pid) ? 1 : r}</td><td>${esc(pnameOf(pid))}</td><td>${x.s}</td><td>${x.t.toFixed(1)}초</td></tr>`)}</table>
+    ${tbs.length ? `<p class="muted">연장전 ${tbs.length}번 진행 (${tbs.map(h => Object.keys(h.r).length + '명').join(' → ')})</p>` : ''}
+    <div class="row">${isHost() ? '<button class="btn primary" id="again">같은 방에서 다시 하기</button>' : '<span class="muted">방장이 다시 하기를 누르면 대기실로 돌아가요. 한 판 더?</span>'}
+    <button class="btn ghost" id="leave">나가기</button></div></div>`, () => {
+    const a = document.getElementById('again'); if (a) a.onclick = () => hostReset();
+    document.getElementById('leave').onclick = () => { leaveOnline(); renderHome(); };
+  });
+}
+
+/* ================= 시작 ================= */
+renderHome();
+{
+  const joinHash = location.hash.match(/join=(\d{8})/), roomHash = location.hash.match(/room=([\w-]+)/);
+  if (joinHash) { history.replaceState(null, '', location.pathname + location.search); joinModal(joinHash[1]); }
+  else if (roomHash) { // 새로고침하면 같은 방으로 복귀
+    withFb(async () => {
+      const me = (await get(ref(db, `rooms/${roomHash[1]}/players/${Net.uid}`))).val();
+      if (me) enterRoom(roomHash[1]); else { history.replaceState(null, '', location.pathname + location.search); renderHome(); }
+    });
+  }
+}
+
+</script>
+</body>
+</html>
