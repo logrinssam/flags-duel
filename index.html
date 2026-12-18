@@ -869,17 +869,17 @@ function renderOnlineReveal() {
 }
 function renderDecide() {
   const st = Net.state, tied = Object.keys(st.tied || {}), h = Net.results[st.roundKey];
-  const who = Net.meta.facil && Net.meta.facil === Net.meta.hostPid ? '진행자' : '방장';
+  const who = Net.meta.facil && Net.meta.facil === Net.meta.hostPid ? '진행자가' : '방장이';
   const imTied = tied.includes(Net.uid);
   const rows = st.tb && h ? rankSort(h.r).filter(([p]) => tied.includes(p)) : rankSort(Net.totals).filter(([p]) => tied.includes(p));
   setScreen('decide' + st.roundKey + (isHost() ? 'h' : ''), () => `<div class="panel"><div class="tag">${st.tb ? esc(st.label || '') + ' 결과' : '3라운드 끝'} · 동점</div>
     <h2>${tied.length}명이 똑같이 1등이에요!</h2>
     <p class="bigtxt"><b>${tied.map(p => esc(pnameOf(p))).join(', ')}</b></p>
-    <table class="tbl"><tr><th>이름</th><th>${st.tb ? '맞힘' : '합계'}</th><th>시간</th></tr>${rows.map(([pid, x]) =>
-      `<tr class="${pid === Net.uid ? 'me' : ''}"><td>${esc(pnameOf(pid))}</td><td>${x.s}</td><td>${x.t < 0 ? '미제출' : x.t.toFixed(1) + '초'}</td></tr>`).join('')}</table>
+    <table class="tbl"><tr><th>이름</th><th>${st.tb ? '맞힘' : '세 판 합계'}</th>${st.tb ? '<th>시간</th>' : ''}</tr>${rows.map(([pid, x]) =>
+      `<tr class="${pid === Net.uid ? 'me' : ''}"><td>${esc(pnameOf(pid))}</td><td>${x.s}점</td>${st.tb ? `<td>${x.t < 0 ? '미제출' : x.t.toFixed(1) + '초'}</td>` : ''}</tr>`).join('')}</table>
     ${isHost() ? `<p>연장전을 할까요? 연장전을 하면 이 ${tied.length}명끼리 한 판 더 해요.</p>
       <div class="row"><button class="btn primary big" id="tbGo">연장전 하기</button><button class="btn" id="tbEnd">공동 우승으로 끝내기</button></div>`
-      : `<p>${who}이 연장전을 할지 정하고 있어요.${imTied ? ' 연장전을 하면 바로 시작하니 준비하세요!' : ''}</p>`}
+      : `<p>${who} 연장전을 할지 정하고 있어요.${imTied ? ' 연장전을 하면 바로 시작하니 준비하세요!' : ''}</p>`}
     <p class="muted small" id="decideIn"></p></div>`, () => {
     const g = document.getElementById('tbGo'); if (g) g.onclick = () => hostDecide(true);
     const e = document.getElementById('tbEnd'); if (e) e.onclick = () => hostDecide(false);
